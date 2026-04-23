@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Juntos Contra o Bullying | Conscientização e Apoio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #F0F8FF;
+            color: #2C3E50;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #1e4a76, #2c6e9e);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo h1 {
+            font-size: 1.6rem;
+            letter-spacing: -0.5px;
+        }
+
+        .logo p {
+            font-size: 0.8rem;
+            opacity: 0.9;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+            padding: 8px 0;
+            border-bottom: 2px solid transparent;
+        }
+
+        nav a:hover {
+            border-bottom-color: #FFA500;
+            color: #FFD966;
+        }
+
+        /* Botão externo com ícone */
+        .link-externo {
+            background-color: rgba(255,165,0,0.2);
+            border-radius: 30px;
+            padding: 5px 12px !important;
+        }
+        .link-externo:hover {
+            background-color: #FFA500;
+            color: white !important;
+            border-bottom-color: transparent !important;
+        }
+
+        /* Botão Voltar ao Topo */
+        .btn-topo {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #FF7F50;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            font-size: 1.8rem;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            transition: 0.3s;
+            z-index: 99;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-topo:hover {
+            background-color: #E5673A;
+            transform: scale(1.05);
+        }
+
+        section {
+            padding: 70px 0;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            position: relative;
+            display: inline-block;
+        }
+        h2:after {
+            content: '';
+            display: block;
+            width: 60%;
+            height: 4px;
+            background: #FFA500;
+            margin-top: 8px;
+            border-radius: 4px;
+        }
+
+        .destaque {
+            background-color: #FFE4C4;
+            border-left: 5px solid #FF7F50;
+            padding: 20px;
+            border-radius: 12px;
+            margin: 20px 0;
+            font-weight: 500;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 30px rgba(0,0,0,0.12);
+            border-color: #FFA500;
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            color: #1e4a76;
+            margin-bottom: 12px;
+        }
+
+        .sinais-lista {
+            background: white;
+            border-radius: 28px;
+            padding: 30px;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.05);
+        }
+        .sinais-lista ul {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px,1fr));
+            gap: 18px;
+        }
+        .sinais-lista li {
+            padding-left: 28px;
+            position: relative;
+            font-weight: 500;
+        }
+        .sinais-lista li:before {
+            content: "⚠️";
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+
+        .btn-ajuda {
+            display: inline-block;
+            background-color: #FF7F50;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: bold;
+            padding: 14px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            transition: 0.3s;
+            margin-top: 1rem;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .btn-ajuda:hover {
+            background-color: #E5673A;
+            transform: scale(1.02) translateY(-2px);
+            box-shadow: 0 12px 22px rgba(0,0,0,0.15);
+        }
+
+        .depoimento-card {
+            background-color: #ffffffdd;
+            backdrop-filter: blur(2px);
+            background: linear-gradient(145deg, #fff, #f9f9ff);
+            border-radius: 32px;
+            padding: 35px;
+            margin: 20px 0;
+            box-shadow: 0 20px 30px rgba(0,0,0,0.08);
+            border-left: 8px solid #FFA500;
+            font-style: italic;
+        }
+        .depoimento-card p {
+            font-size: 1.2rem;
+        }
+        .depoimento-autor {
+            margin-top: 20px;
+            font-weight: bold;
+            color: #FF7F50;
+        }
+
+        footer {
+            background-color: #1e2f3a;
+            color: #ddd;
+            padding: 40px 0 20px;
+            text-align: center;
+        }
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .apoio-numeros span {
+            display: inline-block;
+            background: #FF7F50;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 40px;
+            margin: 5px;
+            font-weight: bold;
+        }
+        .lei {
+            font-weight: bold;
+            background: #FFA50020;
+            padding: 12px;
+            border-radius: 24px;
+        }
+        .copy {
+            font-size: 0.8rem;
+            border-top: 1px solid #2c4b5e;
+            padding-top: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .header-flex {
+                flex-direction: column;
+                gap: 12px;
+                text-align: center;
+            }
+            nav ul {
+                justify-content: center;
+                gap: 1rem;
+            }
+            h2 {
+                font-size: 1.6rem;
+            }
+            section {
+                padding: 50px 0;
+            }
+        }
+        @media (max-width: 480px) {
+            .cards-grid {
+                gap: 18px;
+            }
+            .btn-topo {
+                width: 40px;
+                height: 40px;
+                font-size: 1.4rem;
+                bottom: 20px;
+                right: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container header-flex">
+        <div class="logo">
+            <h1>🤝 Juntos Contra o Bullying</h1>
+            <p>Respeito, empatia e ação — você não está sozinho</p>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#sobre">Sobre</a></li>
+                <li><a href="#tipos">Tipos</a></li>
+                <li><a href="#sinais">Sinais</a></li>
+                <li><a href="#como-ajudar">Como Ajudar</a></li>
+                <li><a href="#contato">Apoio</a></li>
+                <!-- NOVO ITEM: Link externo -->
+                <li><a href="https://escolasembullying.com.br/" target="_blank" rel="noopener noreferrer" class="link-externo">🌐 Site Externo</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <section id="sobre">
+        <div class="container">
+            <h2>📌 O que é bullying?</h2>
+            <p style="font-size:1.1rem">Bullying é todo ato de violência física ou psicológica, intencional e repetitivo, que ocorre sem motivação evidente, causando dor e angústia à vítima. Não é "brincadeira" — é uma agressão que pode deixar marcas profundas.</p>
+            <div class="destaque">
+                📊 <strong>Dado real:</strong> De acordo com pesquisa do IBGE (PENSE 2019), <strong style="color:#C0392B">1 em cada 5 estudantes</strong> já sofreu algum tipo de bullying no Brasil. No mundo, a UNESCO aponta que aproximadamente 30% dos jovens sofrem bullying.
+            </div>
+            <p>O bullying afeta a saúde mental, autoestima, desempenho escolar e pode levar a quadros graves de ansiedade e depressão. <strong>A luta contra o bullying começa com conscientização e coragem para pedir ajuda.</strong></p>
+        </div>
+    </section>
+
+    <section id="tipos" style="background-color: #E6F2FA;">
+        <div class="container">
+            <h2>🔍 Tipos de Bullying</h2>
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-icon">🗣️</div>
+                    <h3>Bullying Verbal</h3>
+                    <p>Apelidos ofensivos, xingamentos, insultos, humilhações e fofocas maldosas.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">👊</div>
+                    <h3>Bullying Físico</h3>
+                    <p>Agressões como empurrões, socos, chutes, roubo ou dano a pertences.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">😞</div>
+                    <h3>Psicológico</h3>
+                    <p>Chantagem, isolamento social, ameaças, manipulação e terror psicológico.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">💻📱</div>
+                    <h3>Cyberbullying</h3>
+                    <p>Agressões online: humilhação em redes, criação de fakes, divulgação de informações íntimas e mensagens de ódio.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="sinais">
+        <div class="container">
+            <h2>🚨 Sinais de Alerta</h2>
+            <p>Identificar o bullying precocemente pode salvar vidas. Fique atento a mudanças de comportamento:</p>
+            <div class="sinais-lista">
+                <ul>
+                    <li>Evita ir à escola, trabalho ou sair de casa.</li>
+                    <li>Mudanças de humor repentinas: tristeza, irritabilidade ou choro fácil.</li>
+                    <li>Baixa autoestima, sensação de incapacidade.</li>
+                    <li>Perda ou danos frequentes em pertences (mochila, roupas, celular).</li>
+                    <li>Dores de cabeça ou barriga sem causa médica aparente.</li>
+                    <li>Isolamento de amigos e familiares, dificuldade de se socializar.</li>
+                </ul>
+            </div>
+            <p style="margin-top: 25px;">Se você ou alguém que conhece apresenta esses sinais, não ignore. Acolha e busque ajuda profissional e apoio escolar.</p>
+        </div>
+    </section>
+
+    <section id="como-ajudar" style="background-color: #FDF5E6;">
+        <div class="container">
+            <h2>💪 Como ajudar?</h2>
+            <div style="display: flex; flex-wrap: wrap; gap: 30px; margin-bottom: 20px;">
+                <div style="flex:1; min-width: 200px;">
+                    <h3>🟢 Para vítimas:</h3>
+                    <p>Você não está sozinho. Converse com alguém de confiança, guarde provas (prints, áudios). Procure o conselho tutelar, o diretor da escola ou disque 100. Denunciar não é fraqueza, é coragem.</p>
+                </div>
+                <div style="flex:1; min-width: 200px;">
+                    <h3>👀 Para observadores:</h3>
+                    <p>Nunca seja cúmplice do silêncio. Apoie a vítima, não revide com violência, mas chame um adulto ou autoridade. Sua atitude pode transformar uma história.</p>
+                </div>
+                <div style="flex:1; min-width: 200px;">
+                    <h3>⚡ Para agressores:</h3>
+                    <p>Bullying é crime pela Lei 13.185/2015. Reflita sobre suas atitudes e busque ajuda psicológica. Todos merecem recomeçar com empatia.</p>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 20px;">
+                <a href="#" id="botaoAjuda" class="btn-ajuda">🆘 Preciso de Ajuda →</a>
+                <p style="margin-top: 15px; font-size: 0.9rem;">Clique para ver números e orientações imediatas</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="depoimento" style="background: #EFF9FF;">
+        <div class="container">
+            <h2>✨ Depoimento inspirador</h2>
+            <div class="depoimento-card">
+                <p>“Sofri bullying por anos por causa do meu sotaque. Me sentia invisível e com medo de ir à escola. Até que um dia um colega se aproximou e me levou para conversar com a orientadora. Hoje ajudo outros jovens que passam pelo mesmo. Pedir ajuda me transformou. Você também pode recomeçar.”</p>
+                <div class="depoimento-autor">— Marina S., 17 anos, ativista contra o bullying</div>
+            </div>
+            <p style="text-align:center">💙 A mudança começa com uma escolha: apoiar ou ignorar. Seja um aliado.</p>
+        </div>
+    </section>
+
+    <footer id="contato">
+        <div class="container">
+            <div class="footer-content">
+                <div class="apoio-numeros">
+                    <h3>📞 Canais de apoio 24h</h3>
+                    <span>Disque 100 (Direitos Humanos)</span>
+                    <span>CVV 188 (Apoio emocional)</span>
+                    <span>180 (Mulher - casos de violência)</span>
+                </div>
+                <div class="lei">
+                    📜 <strong>Bullying é crime no Brasil!</strong><br>
+                    Lei nº 13.185/2015 - Programa de Combate à Intimidação Sistemática. Denuncie!
+                </div>
+            </div>
+            <div class="copy">
+                &copy; 2026 - Juntos Contra o Bullying | Conscientização e cidadania | Todos juntos por um ambiente seguro 💙
+            </div>
+        </div>
+    </footer>
+</main>
+
+<button class="btn-topo" id="btnTopo" aria-label="Voltar ao topo">⬆️</button>
+
+<script>
+    const btnTopo = document.getElementById('btnTopo');
+    btnTopo.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 400) {
+            btnTopo.style.opacity = '1';
+            btnTopo.style.visibility = 'visible';
+        } else {
+            btnTopo.style.opacity = '0.6';
+            btnTopo.style.visibility = 'visible';
+        }
+    });
+
+    const botaoAjuda = document.getElementById('botaoAjuda');
+    if (botaoAjuda) {
+        botaoAjuda.addEventListener('click', (e) => {
+            e.preventDefault();
+            const modalDiv = document.createElement('div');
+            modalDiv.style.position = 'fixed';
+            modalDiv.style.top = '0';
+            modalDiv.style.left = '0';
+            modalDiv.style.width = '100%';
+            modalDiv.style.height = '100%';
+            modalDiv.style.backgroundColor = 'rgba(0,0,0,0.7)';
+            modalDiv.style.display = 'flex';
+            modalDiv.style.alignItems = 'center';
+            modalDiv.style.justifyContent = 'center';
+            modalDiv.style.zIndex = '1000';
+            modalDiv.style.backdropFilter = 'blur(3px)';
+            
+            const modalContent = document.createElement('div');
+            modalContent.style.backgroundColor = 'white';
+            modalContent.style.maxWidth = '450px';
+            modalContent.style.width = '90%';
+            modalContent.style.borderRadius = '32px';
+            modalContent.style.padding = '30px 25px';
+            modalContent.style.textAlign = 'center';
+            modalContent.style.boxShadow = '0 20px 35px rgba(0,0,0,0.2)';
+            modalContent.style.position = 'relative';
+            modalContent.innerHTML = `
+                <span style="font-size:3rem">🛡️</span>
+                <h2 style="color:#2C3E50; margin: 16px 0 8px;">Você merece ajuda!</h2>
+                <p style="margin-bottom: 20px;">Ligue ou converse com profissionais.</p>
+                <div style="background:#F0F8FF; border-radius: 24px; padding: 15px;">
+                    <p><strong>📞 Disque 100</strong> (Direitos Humanos) - anônimo e gratuito</p>
+                    <p><strong>💬 CVV 188</strong> - Apoio emocional 24h</p>
+                    <p><strong>🏫 Converse com um professor, coordenador ou psicólogo escolar</strong></p>
+                    <p><strong>📱 Aplicativo "Proteja Brasil"</strong> - denuncie bullying</p>
+                </div>
+                <button id="fecharModalAjuda" style="background:#FF7F50; border:none; color:white; padding:12px 28px; border-radius:40px; margin-top:25px; font-weight:bold; cursor:pointer;">Fechar</button>
+            `;
+            modalDiv.appendChild(modalContent);
+            document.body.appendChild(modalDiv);
+            
+            const fecharModal = () => modalDiv.remove();
+            document.getElementById('fecharModalAjuda').addEventListener('click', fecharModal);
+            modalDiv.addEventListener('click', (e) => { if(e.target === modalDiv) fecharModal(); });
+        });
+    }
+
+    document.querySelectorAll('nav a:not([target="_blank"])').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const targetId = this.getAttribute('href');
+            if(targetId && targetId.startsWith('#')) {
+                e.preventDefault();
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    targetElement.scrollIntoView({ behavior: 'smooth' });
+                }
+            }
+        });
+    });
+</script>
+</body>
+</html>
